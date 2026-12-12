@@ -85,6 +85,7 @@ CREATE TABLE tweet_media (
 
 -- home page: newest 20 tweets
 CREATE INDEX ON tweets(created_at);
+CREATE INDEX ON tweets(id_users, created_at);
 
 -- search: full text search, ordered by relevance
 CREATE INDEX ON tweets USING rum (to_tsvector('english', text) rum_tsvector_ops);
