@@ -18,4 +18,4 @@ services:
       - POSTGRES_PASSWORD=hello_flask
       - POSTGRES_DB=hello_flask_dev
     ports:
-      - 1146:5432
+      - 55555:5432
