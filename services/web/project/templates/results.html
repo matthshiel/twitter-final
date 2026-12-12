@@ -21,6 +21,16 @@
     </tr>
     {% endfor %}
 </table>
+{% if prev_page or next_page %}
+<div class="pagination">
+    {% if prev_page %}
+    <a href="/search?query={{ query | urlencode }}&amp;page={{ prev_page }}">Previous</a>
+    {% endif %}
+    {% if next_page %}
+    <a href="/search?query={{ query | urlencode }}&amp;page={{ next_page }}">Next</a>
+    {% endif %}
+</div>
+{% endif %}
 {% else %}
 <p>{{ translation[language]["no_results"]}}</p>
 {% endif %}

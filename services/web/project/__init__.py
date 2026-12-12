@@ -1,5 +1,4 @@
 import os
-import re
 
 from flask import (
     Flask,
@@ -11,7 +10,7 @@ from flask import (
     session,
 )
 from flask_sqlalchemy import SQLAlchemy
-from markupsafe import Markup, escape
+from markupsafe import escape
 from sqlalchemy import text
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
@@ -57,16 +56,6 @@ def base_context(**extra):
     }
     context.update(extra)
     return context
-
-
-def highlight(text_value, query):
-    escaped = escape(text_value or "")
-    if not query:
-        return escaped
-    pattern = re.compile(re.escape(str(escape(query))), re.IGNORECASE)
-    return Markup(
-        pattern.sub(lambda match: "<mark>" + match.group(0) + "</mark>", str(escaped))
-    )
 
 
 def spelling_suggestion(query):
@@ -290,26 +279,46 @@ def search_messages():
     query = request.args.get("query")
     if query is None:
         return render_template("query.html", **base_context())
+    page = request.args.get("page", 1, type=int)
+    if page < 1:
+        page = 1
+    per_page = 20
+    offset = (page - 1) * per_page
     rows = db.session.execute(
         text(
-            "SELECT t.id_tweets AS id, t.text AS text, t.created_at AS timestamp, "
-            "u.screen_name AS username "
-            "FROM tweets AS t JOIN users AS u ON u.id_users = t.id_users "
-            "WHERE t.text ILIKE :query ORDER BY t.created_at DESC"
+            "SELECT t.id_tweets AS id, t.created_at AS timestamp, "
+            "u.screen_name AS username, "
+            "ts_headline('english', t.text, plainto_tsquery('english', :q), "
+            "'StartSel=[[[MARK, StopSel=MARK]]], HighlightAll=true') AS text "
+            "FROM tweets t JOIN users u ON u.id_users = t.id_users "
+            "WHERE to_tsvector('english', t.text) @@ plainto_tsquery('english', :q) "
+            "ORDER BY to_tsvector('english', t.text) "
+            "<=> plainto_tsquery('english', :q) "
+            "LIMIT 20 OFFSET :offset"
         ),
-        {"query": "%" + query + "%"},
+        {"q": query, "offset": offset},
     ).mappings().all()
     messages = []
     for row in rows:
         message = dict(row)
-        message["html"] = highlight(message["text"], query)
+        message["html"] = (
+            str(escape(message["text"] or ""))
+            .replace("[[[MARK", "<mark>")
+            .replace("MARK]]]", "</mark>")
+        )
         messages.append(message)
     suggestion = None
     if query.strip():
         suggestion = spelling_suggestion(query)
     return render_template(
         "results.html",
-        **base_context(messages=messages, query=query, suggestion=suggestion),
+        **base_context(
+            messages=messages,
+            query=query,
+            suggestion=suggestion,
+            prev_page=page - 1 if page > 1 else None,
+            next_page=page + 1,
+        ),
     )
 
 
