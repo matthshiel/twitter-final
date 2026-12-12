@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["search_results"]}}</h2>
+
+{% if messages %}
+<table>
+    <tr>
+        <th>{{ translation[language]["text"]}}</th>
+        <th>{{ translation[language]["timestamp"]}}</th>
+        <th>{{ translation[language]["username"]}}</th>
+        <th>{{ translation[language]["age"]}}</th>
+    </tr>
+    {% for message in messages %}
+    <tr>
+        <td><img src="https://robohash.org/{{message.username}}.png?size=50x50" alt="Avatar" class="avatar"></td>
+        <td>{{ message.text }}</td>
+        <td>{{ message.timestamp }}</td>
+        <td>{{ message.username }}</td>
+        <td>{{ message.age }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>{{ translation[language]["no_results"]}}</p>
+{% endif %}
+
+{% endblock %}

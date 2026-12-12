@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["create_message"] }}</h2>
+<form method="POST" action="/create_message">
+    <label for="username">Username:</label>
+    <label type="text" >{{username}}<br>
+    <label for="text">{{ translation[language]["message_text"] }}:</label>
+    <textarea id="text" name="text" rows="4" cols="50"></textarea>
+    <br>
+    <button type="submit">{{ translation[language]["submit"] }}</button>
+</form>
+{% endblock %}

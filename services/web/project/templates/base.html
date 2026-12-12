@@ -1,0 +1,45 @@
+<!--
+Even though this is a file that ends in .html
+and it contains a lot of html in it.
+All of the files in the templates folder
+are actually written in whats called the "jinja2" language.
+-->
+
+<html>
+    <head>
+        <title>Twitter Clone</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <style>
+            li {background: rgb(236, 102, 135)};
+        </style>
+    </head>
+    <body>
+        <h1>Twitter Clone</h1>
+        <nav>
+            <ul>
+                <li><a href="/">{{ translation[language]["home"] }}</a></li>
+                {% if not is_logged_in %}<li><a href="/login">{{ translation[language]["login"] }}</a></li>{% endif %}
+                {% if is_logged_in %}<li><a href="/logout">{{ translation[language]["logout"] }}</a></li>{% endif %}
+                {% if is_logged_in %}<li><a href="/create_message">{{ translation[language]["create_message"] }}</a></li>{% endif %}
+                {% if not is_logged_in %}<li><a href="/create_user">{{ translation[language]["create_user"] }}</a></li>{% endif %}
+                {% if is_logged_in %}<li><a href="/delete_user">{{ translation[language]["delete_user"] }}</a></li>{% endif %}
+                <li><a href="/search_messages">{{ translation[language]["search_messages"] }}</a></li>
+                <li><a href="/messages_json">{{ translation[language]["messages_json"] }}</a></li>
+                {% if is_logged_in and user_id != None %}<li><a href="/profile/{{ user_id }}">{{ translation[language]["user_profile"] }}</a></li>{% endif %}
+            </ul>
+            <div class="language-switcher" style="float: right;">
+                <form method="POST" action="/switch_language">
+                    <label for="language">{{ translation[language]["select_language"] }}:</label>
+                    <select id="language" name="language">
+                        <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+                        <option value="fr" {% if language == 'fr' %}selected{% endif %}>Français</option>
+                        <option value="de" {% if language == 'de' %}selected{% endif %}>Deutsch</option>
+                    </select>
+                    <button type="submit">{{ translation[language]["switch"] }}</button>
+                </form>
+            </div>
+        </nav>
+        {% block content %}
+        {% endblock %}
+    </body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["index"]}}</h2>
+
+{% if is_logged_in %}
+{{ translation[language]["hello"]}} {{username}}!
+{%endif%}
+
+
+
+<img src="{{ url_for('static', filename='anth1.jpg') }}" alt="Image" style="max-width: 15%; height: auto;">
+
+<h3>{{ translation[language]["current_messages"] }}</h3>
+
+<table>
+{% for message in messages %}
+<div class="message">
+    <p><img src="https://robohash.org/{{message.username}}.png?size=50x50" alt="{{ translation[language]['avatar'] }}" class="avatar">
+    <strong>{{ message.username }}</strong> ({{ translation[language]["age"] }}: {{ message.age }})</p>
+    <p>{{ message.text | safe }}</p>
+    <p><small>{{ message.timestamp }}</small></p>
+    {% if is_logged_in and message.username == username %}
+        <div>
+            <form method="POST" action="/message/{{ message.id }}">
+                <button type="submit">{{ translation[language]["delete"] }}</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endfor %}
+</table>
+
+<div class="pagination">
+    {% if prev_page %}
+        <a href="/?page={{ prev_page }}" class="button">{{ translation[language]["previous"] }}</a>
+    {% endif %}
+    <a href="/?page={{ next_page }}" class="button">{{ translation[language]["next"] }}</a>
+</div>
+
+{% endblock %}

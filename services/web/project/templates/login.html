@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["login"] }}</h2>
+
+{% if tried_to_login %}
+    {% if login_successful %}
+    {{ translation[language]["login_successful"] }}
+    {% else %}
+    <strong>{{ translation[language]["login_failed"] }}</strong>
+    {% endif %}
+{% endif %}
+
+<form method="POST" action="/login">
+    <label for="username">{{ translation[language]["username"] }}:</label>
+    <input type="text" id="username" name="username" required>
+    <br>
+    <label for="password">{{ translation[language]["password"] }}:</label>
+    <input type="password" id="password" name="password" required>
+    <br>
+    <button type="submit">{{ translation[language]["login"] }}</button>
+</form>
+{% endblock %}

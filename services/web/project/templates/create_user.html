@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["create_user"] }}</h2>
+<form method="POST" action="/create_user">
+    <label for="username">{{ translation[language]["username"] }}:</label>
+    <input type="text" id="username" name="username" required><br>
+    <label for="password">{{ translation[language]["password"] }}:</label>
+    <input type="password" id="password" name="password" required><br>
+    <label for="confirm_password">{{ translation[language]["confirm_password"] }}:</label>
+    <input type="password" id="confirm_password" name="confirm_password" required><br>
+    <label for="age">{{ translation[language]["age"] }}:</label>
+    <input type="number" id="age" name="age" required><br>
+    <button type="submit">{{ translation[language]["submit"] }}</button>
+</form>
+{% endblock %}

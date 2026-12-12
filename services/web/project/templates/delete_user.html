@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ translation[language]["delete_user"] }}</h2>
+
+<p>{{ translation[language]["delete_user_warning"] }}</p>
+
+<form method="POST" action="/delete_user">
+    <button type="submit">{{ translation[language]["confirm_delete"] }}</button>
+</form>
+{% endblock %}
