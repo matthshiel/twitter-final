@@ -1,4 +1,3 @@
-import difflib
 import os
 import re
 
@@ -70,20 +69,19 @@ def highlight(text_value, query):
     )
 
 
-def spelling_suggestion(query, limit=1, cutoff=0.6):
-    rows = db.session.execute(
-        text("SELECT text FROM tweets ORDER BY created_at DESC LIMIT 1000")
-    ).scalars().all()
-    words = set()
-    for row in rows:
-        for word in re.findall(r"[A-Za-z']+", row or ""):
-            words.add(word.lower())
+def spelling_suggestion(query):
     term = query.strip().lower()
-    if not term or not words:
+    if not term:
         return None
-    matches = difflib.get_close_matches(term, sorted(words), n=limit, cutoff=cutoff)
-    if matches and matches[0] != term:
-        return matches[0]
+    suggestion = db.session.execute(
+        text(
+            "SELECT word FROM words WHERE word % :q "
+            "ORDER BY similarity(word, :q) DESC LIMIT 1"
+        ),
+        {"q": term},
+    ).scalar()
+    if suggestion is not None and suggestion != term:
+        return suggestion
     return None
 
 
