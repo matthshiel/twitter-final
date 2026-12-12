@@ -52,6 +52,9 @@ $C "$URL/search?query=$U" | grep -qi '<mark>'
 
 $C "$URL/search?query=$U" | grep -qi "$U"
 $C "$URL/search?query=hello&page=2" > /dev/null
+# a very common word must still be fast (forces FTS + index + LIMIT)
+$C --max-time 1 "$URL/search?query=coronavirus" > /dev/null
+$C --max-time 1 "$URL/search?query=coronavirus&page=2" | grep -qi '<mark>'
 
 # TODO (task 7): misspelled query shows a suggestion
 
