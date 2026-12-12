@@ -57,5 +57,5 @@ $C "$URL/search?query=hello&page=2" > /dev/null
 
 $C "$URL/search?query=o%27brien" > /dev/null
 $C -d "username=o%27brien&password=x" $URL/login > /dev/null
-$C "$URL/search?query=helo" | grep -qi 'did you mean'
+$C "$URL/search?query=query=coronavirsu" | grep -qi 'did you mean'
 echo ALL TESTS PASSED
