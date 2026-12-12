@@ -14,7 +14,7 @@
     {% for message in messages %}
     <tr>
         <td><img src="https://robohash.org/{{message.username}}.png?size=50x50" alt="Avatar" class="avatar"></td>
-        <td>{{ message.text }}</td>
+        <td>{% if message.html %}{{ message.html | safe }}{% else %}{{ message.text }}{% endif %}</td>
         <td>{{ message.timestamp }}</td>
         <td>{{ message.username }}</td>
         <td>{{ message.age }}</td>
@@ -23,6 +23,11 @@
 </table>
 {% else %}
 <p>{{ translation[language]["no_results"]}}</p>
+{% endif %}
+{% if suggestion %}
+<p>Did you mean
+    <a href="/search?query={{ suggestion | urlencode }}">{{ suggestion }}</a>?
+</p>
 {% endif %}
 
 {% endblock %}

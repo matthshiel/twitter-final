@@ -2,6 +2,9 @@
 
 {% block content %}
 <h2>{{ translation[language]["create_user"] }}</h2>
+{% if error_message %}
+<p style="color: red;">{{ error_message }}</p>
+{% endif %}
 <form method="POST" action="/create_user">
     <label for="username">{{ translation[language]["username"] }}:</label>
     <input type="text" id="username" name="username" required><br>

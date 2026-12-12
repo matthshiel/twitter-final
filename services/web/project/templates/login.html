@@ -7,7 +7,7 @@
     {% if login_successful %}
     {{ translation[language]["login_successful"] }}
     {% else %}
-    <strong>{{ translation[language]["login_failed"] }}</strong>
+    <strong>{{ translation[language]["login_failed"] }}: Password incorrect.</strong>
     {% endif %}
 {% endif %}
 
