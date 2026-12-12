@@ -1,5 +1,3 @@
-
-
 services:
   web:
     build: ./services/web
@@ -12,13 +10,12 @@ services:
       - ./.env.dev
 
   db:
-    image: postgres:13
+    build: ./services/postgres
     volumes:
-      - postgres_data:/var/lib/postgresql/data/
+      - $HOME/bigdata/final_project_db:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=hello_flask
       - POSTGRES_PASSWORD=hello_flask
       - POSTGRES_DB=hello_flask_dev
-
-volumes:
-  postgres_data:
+    ports:
+      - 1146:5432
