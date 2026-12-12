@@ -89,4 +89,9 @@ CREATE INDEX ON tweets(created_at);
 -- search: full text search, ordered by relevance
 CREATE INDEX ON tweets USING rum (to_tsvector('english', text) rum_tsvector_ops);
 
+-- every distinct word in the tweets, for "did you mean" spelling suggestions
+CREATE TABLE words (
+    word TEXT PRIMARY KEY
+);
+CREATE INDEX ON words USING gin (word gin_trgm_ops);
 COMMIT;
