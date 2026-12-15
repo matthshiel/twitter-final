@@ -60,5 +60,5 @@ $C --max-time 1 "$URL/search?query=coronavirus&page=2" | grep -qi '<mark>'
 
 $C "$URL/search?query=o%27brien" > /dev/null
 $C -d "username=o%27brien&password=x" $URL/login > /dev/null
-$C "$URL/search?query=query=coronavirsu" | grep -qi 'did you mean'
+$C "$URL/search?query=coronavirsu" | grep -qi 'did you mean'
 echo ALL TESTS PASSED
