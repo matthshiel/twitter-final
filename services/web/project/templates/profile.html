@@ -6,7 +6,6 @@
 <div class="profile">
     <p><img src="https://robohash.org/{{user_username}}.png" alt="{{ translation[language]["avatar"] }}" class="avatar"></p>
     <h3>{{ user_username }}</h3>
-    <p><strong>{{ translation[language]["age"] }}:</strong> {{ age }}</p>
     {% if is_logged_in and username == user_username %}
     <form method="POST" action="/profile/{{user_id}}">
         <label for="description"><strong>{{ translation[language]["description"] }}:</strong></label>

@@ -329,12 +329,18 @@ def messages_json():
 @app.route("/profile/<int:profile_id>", methods=["GET", "POST"])
 def profile(profile_id):
     row = db.session.execute(
-        text("SELECT id_users, screen_name FROM users WHERE id_users = :id"),
+        text("SELECT id_users, screen_name, description FROM users WHERE id_users = :id"),
         {"id": profile_id},
     ).mappings().first()
     if row is None:
         return redirect("/")
     if request.method == "POST":
+        if current_user_id() == profile_id:
+            db.session.execute(
+                text("UPDATE users SET description = :d WHERE id_users = :id"),
+                {"d": request.form.get("description") or "", "id": profile_id},
+            )
+            db.session.commit()
         return redirect("/profile/" + str(profile_id))
     recent_messages = db.session.execute(
         text(
@@ -347,8 +353,7 @@ def profile(profile_id):
         "profile.html",
         **base_context(
             user_username=row["screen_name"],
-            age="",
-            description="",
+            description=row["description"] or "",
             recent_messages=[dict(message) for message in recent_messages],
         ),
     )

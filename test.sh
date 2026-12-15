@@ -16,12 +16,12 @@ $C $URL/ | grep -qi 'login'                 # logged out: login link visible
 $C "$URL/?page=2" > /dev/null
 
 # ---------- /create_account ----------
-$C -c $JAR -d "username=$U&password=pw1&confirm_password=pw1&age=20" $URL/create_account > /dev/null
+$C -c $JAR -d "username=$U&password=pw1&confirm_password=pw1" $URL/create_account > /dev/null
 # duplicate account -> error message shown
-$C -d "username=$U&password=pw1&confirm_password=pw1&age=20" $URL/create_account | grep -qi 'exist'
+$C -d "username=$U&password=pw1&confirm_password=pw1" $URL/create_account | grep -qi 'exist'
 # TODO: mismatched passwords -> error message
 #
-$C -d "username=${U}_2&password=pw1&confirm_password=pw2&age=20" $URL/create_account | grep -qi 'do not match'
+$C -d "username=${U}_2&password=pw1&confirm_password=pw2" $URL/create_account | grep -qi 'do not match'
 
 # ---------- /login ----------
 # TODO: wrong password -> error message
