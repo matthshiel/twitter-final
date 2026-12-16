@@ -13,15 +13,14 @@ from flask_sqlalchemy import SQLAlchemy
 from markupsafe import escape
 from sqlalchemy import text
 from werkzeug.security import check_password_hash, generate_password_hash
-from werkzeug.utils import secure_filename
 
 from project.translation import sentences as translation
 
 
 app = Flask(__name__)
 app.config.from_object("project.config.Config")
-app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 db = SQLAlchemy(app)
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
 
 
@@ -70,6 +69,8 @@ def index():
     page = request.args.get("page", 1, type=int)
     if page < 1:
         page = 1
+    if page > 100000:
+        page = 100000
 
     per_page = 20
     offset = (page - 1) * per_page
@@ -118,19 +119,6 @@ def mediafiles(filename):
     return send_from_directory(app.config["MEDIA_FOLDER"], filename)
 
 
-@app.route("/upload", methods=["GET", "POST"])
-def upload_file():
-    if request.method == "POST":
-        file = request.files["file"]
-        filename = secure_filename(file.filename)
-        file.save(os.path.join(app.config["MEDIA_FOLDER"], filename))
-    return """
-    <!doctype html>
-    <title>upload new File</title>
-    <form action="" method=post enctype=multipart/form-data>
-      <p><input type=file name=file><input type=submit value=Upload>
-    </form>
-    """
 
 
 @app.route("/create_user", methods=["GET", "POST"])
@@ -273,6 +261,8 @@ def search_messages():
     page = request.args.get("page", 1, type=int)
     if page < 1:
         page = 1
+    if page > 100000:
+        page = 100000
     per_page = 20
     offset = (page - 1) * per_page
     rows = db.session.execute(
