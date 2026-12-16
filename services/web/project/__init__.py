@@ -69,8 +69,8 @@ def index():
     page = request.args.get("page", 1, type=int)
     if page < 1:
         page = 1
-    if page > 100000:
-        page = 100000
+    if page > 1000:
+        page = 1000
 
     per_page = 20
     offset = (page - 1) * per_page
@@ -261,8 +261,8 @@ def search_messages():
     page = request.args.get("page", 1, type=int)
     if page < 1:
         page = 1
-    if page > 100000:
-        page = 100000
+    if page > 1000:
+        page = 1000
     per_page = 20
     offset = (page - 1) * per_page
     rows = db.session.execute(
