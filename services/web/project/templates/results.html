@@ -6,10 +6,10 @@
 {% if messages %}
 <table>
     <tr>
+        <th></th>
         <th>{{ translation[language]["text"]}}</th>
         <th>{{ translation[language]["timestamp"]}}</th>
         <th>{{ translation[language]["username"]}}</th>
-        <th>{{ translation[language]["age"]}}</th>
     </tr>
     {% for message in messages %}
     <tr>
@@ -17,7 +17,6 @@
         <td>{% if message.html %}{{ message.html | safe }}{% else %}{{ message.text }}{% endif %}</td>
         <td>{{ message.timestamp }}</td>
         <td>{{ message.username }}</td>
-        <td>{{ message.age }}</td>
     </tr>
     {% endfor %}
 </table>
